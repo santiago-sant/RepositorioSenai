@@ -3,10 +3,13 @@ namespace WinFormsApp1
     public partial class Form1 : Form
     {
         private Gerente gerente;
+        private Promotor promotor;
+        private PontoService pontoService;
 
-        public Form1()
+        public Form1(PontoService pontoService)
         {
             InitializeComponent();
+            this.pontoService = pontoService;
             gerente = new Gerente("admin", "1234", 1); // Gerente padrão para teste
         }
 
@@ -28,21 +31,32 @@ namespace WinFormsApp1
                 return;
             }
 
+            // Verifica login do Gerente
             if (txtUsuario.Text == gerente.Usuario && gerente.VerificarSenha(txtSenha.Text))
             {
-                MessageBox.Show("Senha correta! Bem-vindo!");
+                Form3 form3 = new Form3(pontoService);
+                form3.Show();
+                this.Hide();
+                return; // Sai do método para não verificar o promotor
             }
-            else
+
+            promotor = Promotor.ListaPromotores.FirstOrDefault(p => p.Usuario == txtUsuario.Text);
+
+            if (promotor != null && promotor.VerificarSenhaPromotor(txtSenha.Text))
             {
-                MessageBox.Show("Usuário ou senha incorretos. Tente novamente.");
-                
-               
+                Form6 formPonto = new Form6();
+                formPonto.Show();
+                this.Hide();
+                return; // Sai do método após login bem-sucedido
             }
+
+            // Se chegou até aqui, nenhum login foi aceito
+            MessageBox.Show("Usuário ou senha incorretos. Tente novamente.");
         }
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            Form2 form2 = new Form2(gerente);
+            Form2 form2 = new Form2(gerente,promotor);
             form2.Show();
         }
     }

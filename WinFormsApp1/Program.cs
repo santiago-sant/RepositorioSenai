@@ -8,10 +8,14 @@ namespace WinFormsApp1
         [STAThread]
         static void Main()
         {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+
+            PontoService pontoService = new PontoService(); // Crie a instância do PontoService
+            Form1 form1 = new Form1(pontoService); // Passe a instância para Form1
+            Application.Run(form1); // Inicie a aplicação com Form1
         }
     }
 }

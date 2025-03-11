@@ -81,6 +81,7 @@
             txtSenha.Name = "txtSenha";
             txtSenha.Size = new Size(301, 27);
             txtSenha.TabIndex = 3;
+            txtSenha.UseSystemPasswordChar = true;
             txtSenha.TextChanged += txtSenha_TextChanged;
             // 
             // lblUsuario
@@ -142,6 +143,7 @@
             Controls.Add(panel2);
             Controls.Add(panel1);
             Name = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Form1";
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
