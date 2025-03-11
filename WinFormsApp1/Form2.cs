@@ -6,12 +6,15 @@
     public partial class Form2 : Form
     {
         private Gerente gerente;
+        private Promotor promotor;
 
-        public Form2(Gerente gerente)
+        public Form2(Gerente gerente, Promotor promotor)
         {
             InitializeComponent();
             this.gerente = gerente;
+            this.promotor = promotor;
         }
+
 
         private void Form2_Load(object sender, EventArgs e)
         {
@@ -47,18 +50,35 @@
 
         private void bttSenha_Click(object sender, EventArgs e)
         {
-            if (txtUsuario2.Text == gerente.Usuario && int.TryParse(txtID.Text, out int idDigitado) && gerente.VerificarID(idDigitado))
+            string usuarioDigitado = txtUsuario2.Text;
+            string idDigitado = txtID.Text; // Mantém como string porque o ID do Promotor é string
+
+            // Verifica se é o Gerente
+            if (usuarioDigitado == gerente.Usuario && int.TryParse(idDigitado, out int idNum) && gerente.VerificarID(idNum))
             {
                 string novaSenha = GerarSenha();
                 gerente.RedefinirSenha(novaSenha);
 
                 MessageBox.Show($"Sua nova senha é: {novaSenha}", "Redefinição de Senha", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
-            else
+
+            // Verifica se é o Promotor
+            Promotor promotorEncontrado = Promotor.ListaPromotores.FirstOrDefault(p => p.Usuario == usuarioDigitado && p.ID == idDigitado);
+
+            if (promotorEncontrado != null)
             {
-                MessageBox.Show("Usuário ou ID incorretos. Não foi possível gerar a nova senha.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                string novaSenha = GerarSenha();
+                promotorEncontrado.RedefinirSenha(novaSenha);
+
+                MessageBox.Show($"Sua nova senha é: {novaSenha}", "Redefinição de Senha", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
+
+            // Se nenhum usuário for encontrado
+            MessageBox.Show("Usuário ou ID incorretos. Não foi possível gerar a nova senha.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+
     }
 
 
